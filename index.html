@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+    <!--Meta Section-->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Weather App</title>
+
+    <!--Styles and fonts-->
+    <link rel="stylesheet" href="./styles/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    </head>
+
+
+    <body>
+        <header class="title">
+            <img src="./images/cloudy.png" alt="Cloudy Icon" class="logo">
+            <h1>Skyscope</h1>
+            <p>Your weather companion</p>
+        </header>
+
+<!--Weather container with search bar-->
+
+        <main>
+            <section class="container">
+                <div class="search">
+                    <label for="city-input">Search by city</label>
+                    <input type="text" id="city-input" placeholder= "Try New York, London, Tokyo...">
+                    <button id="search-btn">Check Weather</button>
+                </div>
+
+<!-- Weather Info Container -->
+
+                <div class="weather-info">
+                    <div class="weather-main">
+                        <h2 id="city-name">New York</h2>
+                        <div class="weather-display">
+                            <div class="weather-icon-large">
+                                <i id="weather-icon" class="fas fa-cloud-sun"></i>
+                            </div>
+                            <div class="weather-temp-section">
+                                <p id="temperature" class="temperature">78°F</p>
+                                <p id="description" class="description">Partly Cloudy</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="weather-details">
+                        <div class="detail-card">
+                            <div class="detail-icon">
+                                <i class="fas fa-droplet"></i>
+                            </div>
+                            <div class="detail-content">
+                                <p class="detail-label">Humidity</p>
+                                <p id="humidity" class="detail-value">65%</p>
+                            </div>
+                        </div>
+
+                        <div class="detail-card">
+                            <div class="detail-icon">
+                                <i class="fas fa-wind"></i>
+                            </div>
+                            <div class="detail-content">
+                                <p class="detail-label">Wind Speed</p>
+                                <p id="wind-speed" class="detail-value">5 mph</p>
+                            </div>
+                        </div>
+
+                        <div class="detail-card">
+                            <div class="detail-icon">
+                                <i class="fas fa-eye"></i>
+                            </div>
+                            <div class="detail-content">
+                                <p class="detail-label">Visibility</p>
+                                <p id="visibility" class="detail-value">10 km</p>
+                            </div>
+                        </div>
+
+                        <div class="detail-card">
+                            <div class="detail-icon">
+                                <i class="fas fa-gauge"></i>
+                            </div>
+                            <div class="detail-content">
+                                <p class="detail-label">Pressure</p>
+                                <p id="pressure" class="detail-value">1013 mb</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Forecast Container -->
+            <div class="forecast-container">
+                <h3>5-Day Forecast</h3>
+                <div id="forecast" class="forecast-cards">
+                        <!-- Forecast cards will be dynamically generated here -->
+                </div>
+            </div>
+        </main>
+
+        <script src="./script.js"></script>
+    </body>
+</html>
