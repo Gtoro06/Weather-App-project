@@ -53,10 +53,10 @@ main {
     flex-direction: column;
     align-items: center;
     justify-content: flex-start;
-    width: 100%;
+    width: min(1100px, 100%);;
     max-width: 600px;
     background-color: rgba(255, 255, 255, 0.1);
-    padding: 20px;
+    padding: clamp(20px, 5vw, 40px);
     border-radius: 10px;
     gap: 20px;
 }
@@ -75,10 +75,11 @@ main {
 
 .search input {
     flex: 1;
-    min-width: 200px;
     border: none;
     outline: none;
     color: #fff;
+    min-width: 0;
+    width: 100%;
 }
 
 .search button {
@@ -117,13 +118,27 @@ main {
 
 .weather-info {
     width: 60%;
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
+    display: grid;
+    grid-template-columns: 1fr;   /*mobile default*/
+    gap: 16px;
     background: linear-gradient(135deg, rgba(0, 123, 255, 0.2) 0%, rgba(0, 188, 212, 0.1) 100%);
     padding: 30px;
     border-radius: 15px;
     border: 1px solid rgba(0, 200, 255, 0.3);
+}
+
+.weather-info, .forecast-container {
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    width: 65%;
+    max-width: none;
+    min-width: 0;
+}
+
+.weather-main h2, .description, .detail-label, .detail-value {
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+    word-break: break-word;
 }
 
 .weather-main {
@@ -319,3 +334,19 @@ main {
     font-weight: 600;
     margin: 0;
 }
+
+@media (max-width: 600px) {
+  header h1 { font-size: 28px; }
+  .temperature { font-size: 34px; }
+  .detail-card { padding: 14px; }
+}
+
+@media (max-width: 600px) {
+  .weather-details { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 425px) {
+  .weather-details { grid-template-columns: 1fr; }
+}
+
+
